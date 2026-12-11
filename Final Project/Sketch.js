@@ -8,6 +8,19 @@ function draw() {
     let skyColor = map(mouseX, 0, width,20,100);
     background(15,20,skyColor);
 
+    //Mountains
+    noStroke();
+    fill(40,44,75);
+    triangle(-80,440,150,170,380,440);
+    triangle(200,440,420,200,640,440);
+    triangle(450,440,680,180,900,440);
+
+    //Snow on top of the Mountains
+    fill(180,180,205);
+    triangle(105,223,150,170,195,223);
+    triangle(385,238,420,200,455,238);
+    triangle(645,220,680,180,715,220);
+
     // Moon glowing
     noStroke();
     fill(255,240,180,20);
@@ -76,7 +89,7 @@ function draw() {
 
     //Foxs Body
     fill(220,120,47);
-    ellipse(350,435,40,60);
+    ellipse(350,435,70,85);
 
     //Foxs Chest
     fill(255,240,216);
@@ -118,4 +131,82 @@ function draw() {
     fill(94,57,51);
     ellipse(330,470,24,16);
     ellipse(370,470,24,16);
+
+    //Fireflies
+    noStroke();
+    for (let i=0; i < 25; i++) {
+        let flyX = (i * 113 + frameCount * 0.5) % width;
+        let flyY = 280 + (i*31) % 150;
+        flyY = flyY + sin(frameCount * 0.03 + i) * 20;
+
+        //Foreflies glowing
+        fill(230,255,100,30);
+        circle(flyX,flyY,18);
+
+        //Fireflies center
+        fill(230,255,100);
+        circle(flyX,flyY,5);
+    }
+        //Flowers
+        for (let x= 25; x <width; x+=45) {
+            
+            //Stems on the Flowers
+            stroke(70,120,75);
+            strokeWeight(2);
+            line(x,495,x,480);
+
+            //Petals
+            noStroke();
+            if (mouseIsPressed) {
+                fill(180,130,255);
+            } else {
+                fill(255,150,190);
+            }
+            circle(x-5,480,8);
+            circle(x+5,480,8);
+            circle(x,475,8);
+            circle(x,485,8);
+
+            //flower centers
+            fill(255,220,100);
+            circle(x,480,6);
+        }
+        
+        //Pond
+        noStroke();
+        fill(40,75,110);
+        ellipse(620,450,260,55);
+
+        //Water is moving
+        for (let i= 0; i < 5; i++) {
+            let ripple = sin(frameCount * 0.04 + i) *15;
+            fill(180,200,230,100);
+            ellipse(620,435 + i * 7, 60 + ripple, 2);
+        }
+            //Body of the Owl
+            fill(130,105,85);
+            ellipse(180,350,35,45);
+
+            //owls wings
+            fill(95,75,60);
+            ellipse(165,350,12,30);
+            ellipse(195,350,12,30);
+
+            //Owls head
+            fill(150,125,100);
+            circle(180,330,35);
+
+            //eyes for the owl
+            fill(255,220,120);
+            circle(172,330,14);
+            circle(188,330,14);
+
+            //rest of the eyes
+            fill(20);
+            circle(172,330,6);
+            circle(188,330,6);
+
+            //beak
+            fill(230,150,50);
+            triangle(176,338,184,338,180,346);
 }
